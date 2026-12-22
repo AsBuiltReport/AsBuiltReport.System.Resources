@@ -12,7 +12,7 @@
     RootModule = 'AsBuiltReport.System.Resources.psm1'
 
     # Version number of this module.
-    ModuleVersion = '0.1.4'
+    ModuleVersion = '0.1.5'
 
     # Supported PSEditions
     # CompatiblePSEditions = @()
@@ -55,15 +55,15 @@
     RequiredModules = @(
         @{
             ModuleName = 'AsBuiltReport.Core';
-            ModuleVersion = '1.6.4'
+            ModuleVersion = '1.6.5'
         },
         @{
             ModuleName = 'AsBuiltReport.Chart';
-            ModuleVersion = '0.3.4'
+            ModuleVersion = '0.3.6'
         },
         @{
             ModuleName = 'AsBuiltReport.Diagram';
-            ModuleVersion = '1.0.11'
+            ModuleVersion = '1.0.15'
         }
     )
 
