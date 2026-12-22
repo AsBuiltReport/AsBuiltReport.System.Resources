@@ -84,6 +84,10 @@ function Get-AbrProcessDiagram {
             $Fontcolor = '#565656'
             $BackgroundColor = 'white'
         }
+        # Resolve the icons directory relative to the module root so that icon images can
+        # be embedded into diagram nodes by New-Diagrammer.
+        $RootPath = Split-Path (Split-Path $PSScriptRoot -Parent) -Parent
+        [System.IO.FileInfo]$IconPath = Join-Path -Path $RootPath -ChildPath 'Icons'
     }
 
     process {
@@ -100,11 +104,18 @@ function Get-AbrProcessDiagram {
                 # Add the System node to the diagram. Add-DiaNodeIcon is a helper from the
                 # AsBuiltReport.Diagram module that renders a node with an icon image sourced
                 # from the $Images hashtable.
-                Add-NodeIcon -Name 'System' -IconDebug $IconDebug -IconType 'Process' -ImagesObj $Images -NodeObject -TableBackgroundColor $BackgroundColor -Fontcolor $Fontcolor -CellBackgroundColor $BackgroundColor
+                Add-NodeIcon -Name 'System' -IconDebug $IconDebug -IconType 'Process' -ImagesObj $Images -NodeObject -TableBackgroundColor $BackgroundColor -FontColor $Fontcolor -CellBackgroundColor $BackgroundColor
 
+                $AdditionalInfoIconType = @{
+                    'CPU Usage' = 'CPU'
+                    'Memory Usage' = 'RAM'
+                }
+
+                $AdditionalInfo = [PSCustomObject][ordered]@{'CPU Usage' = $_.CPU; 'Memory Usage' = $_.MEM }
                 # Add one node per top-5 process. Each node shows the process name (including PID)
                 # as well as additional info attributes for CPU and Memory usage.
-                $Process | ForEach-Object { Add-NodeIcon -Name $_.Name -IconDebug $IconDebug -IconType 'Process' -ImagesObj $Images -NodeObject -TableBackgroundColor $BackgroundColor -Fontcolor $Fontcolor -CellBackgroundColor $BackgroundColor -AditionalInfo @{'CPU Usage' = $_.CPU; 'Memory Usage' = $_.MEM } }
+                $Process | ForEach-Object { Add-NodeIcon -Name $_.Name -IconDebug $IconDebug -IconType 'Process' -ImagesObj $Images -NodeObject -TableBackgroundColor $BackgroundColor -FontColor $Fontcolor -CellBackgroundColor $BackgroundColor -AdditionalInfo $AdditionalInfo -AdditionalInfoIconType $AdditionalInfoIconType -AdditionalInfoImageSizePercent 30 -IconPath $IconPath
+                }
 
                 # Draw a dashed edge from the System node to each process node to represent the
                 # parent-child relationship. Edge colour and width follow the active theme.

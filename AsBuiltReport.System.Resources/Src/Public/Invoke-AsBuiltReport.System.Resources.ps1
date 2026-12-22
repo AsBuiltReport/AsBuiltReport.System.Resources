@@ -88,6 +88,8 @@ function Invoke-AsBuiltReport.System.Resources {
         'AsBuiltReport_Signature' = 'AsBuiltReport_Signature.png'
         'Abr_LOGO_Footer' = 'AsBuiltReport.png'
         'Process' = 'Process.png'
+        'CPU' = 'CPU.png'
+        'RAM' = 'RAM.png'
     }
 
     #region foreach loop
